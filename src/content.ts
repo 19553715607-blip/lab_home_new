@@ -3,13 +3,15 @@ export const lab = {
   name: '夫子知新实验室',
   school: '曲阜师范大学',
   logo: '/images/fuzi.png',
-  headline: ['在曲阜，', '把想法做成作品。'],
-  intro: ['从一行代码到一块电路板，', '和志同道合的同学一起探索、创造、实践。'],
-  hero: '/images/hero.webp',
+  wordmark: '/images/ink.webp',
+  intro: '在曲阜，用代码和电路把想法做成作品。',
+  hero: '/images/jadesky.webp',
+  blueprint: '/images/draft.webp',
+  evening: '/images/evening.webp',
   daily: '/images/campus.webp',
-  dailyTitles: ['写代码', '讨论方案', '比赛现场', '电路调试'],
+  dailyTitles: ['代码开发', '白板讨论', '比赛现场', '电路调试'],
   recruitment: {
-    intro: '想写一段能运行的代码，或是亲手点亮第一块电路板？',
+    intro: '带上你想解决的问题，来和我们一起动手。',
     status: '招新安排待公布',
     message: '招募对象、基础要求、报名流程和截止时间将在两组确认后公布。',
     link: '',
@@ -21,6 +23,7 @@ export const lab = {
 export const teams = {
   software: {
     title: '软件开发团队',
+    illustration: '/images/studio-code.webp',
     image: '/images/software.webp',
     fields: ['应用开发', '系统搭建', '交互设计'],
     work: '从同学们遇到的问题入手，画出界面，写出第一版应用，再根据试用反馈调整。',
@@ -29,6 +32,7 @@ export const teams = {
   },
   hardware: {
     title: '硬件开发团队',
+    illustration: '/images/studio-chip.webp',
     image: '/images/hardware.webp',
     fields: ['电路设计', '嵌入式开发', '原型调试'],
     work: '从一张电路图开始，把传感器、控制器和执行器连起来，让实物按预期运行。',
@@ -43,6 +47,7 @@ export type Project = {
   group: TeamKey | 'lab'
   intro: string
   image: string
+  frame?: number
 }
 
 export const projects: Project[] = [
@@ -50,11 +55,11 @@ export const projects: Project[] = [
     intro: '从殿宇全貌走近一组斗拱，换个角度看曲阜。' },
   { name: '软件项目一', group: 'software', image: teams.software.image,
     intro: '应用界面示意，展示用户如何从首页完成一次操作。' },
-  { name: '软件项目二', group: 'software', image: lab.daily,
+  { name: '软件项目二', group: 'software', image: lab.daily, frame: 1,
     intro: '协作开发示意，从白板上的草图到可以运行的页面。' },
   { name: '硬件项目一', group: 'hardware', image: teams.hardware.image,
     intro: '电路原型示意，观察一块开发板上的模块与接口。' },
-  { name: '硬件项目二', group: 'hardware', image: lab.daily,
+  { name: '硬件项目二', group: 'hardware', image: lab.daily, frame: 2,
     intro: '整机联调示意，观察小车在赛道上的运行状态。' },
 ]
 
@@ -66,11 +71,15 @@ export const timeline = [
 ]
 
 export const sankong = {
+  wordmark: '/images/sankong-ink.webp',
+  cover: '/images/courtyard.webp',
+  joinery: '/images/joinery.webp',
   background: '站在大殿前，能看清屋顶的轮廓，却很难看清高处的斗拱。怎样让第一次接触古建的同学，也能看懂檐下层层相扣的木构件？',
   scenes: [
     { title: '檐下细节', src: '/images/brackets.webp', description: '放大檐角，观察木构件如何一层层向外挑出，托住屋檐。' },
     { title: '建筑全貌', src: projects[0].image, description: '从古柏旁望向大殿，辨认屋顶、立柱和石台基的位置。' },
-    { title: '模型对照', src: lab.hero, description: '沿着左侧的线稿向右看，比较建筑轮廓和着色模型的对应关系。' },
+    { title: '模型对照', src: '/images/material.webp', outline: '/images/contour.webp',
+      description: '左右拖动分界线，对照殿宇线稿与着色模型。' },
   ],
   process: [
     { title: '现场观察与影像整理', work: '按全景、立面和构件整理参考图，标出适合近看的位置。', role: '素材整理与标注' },

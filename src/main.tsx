@@ -22,24 +22,35 @@ function Header({ open, detail }: { open: Open; detail: boolean }) {
   useEffect(() => {
     function scroll() {
       const past = (id: string) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 150
-      setActive(detail || past('projects') ? 'projects' : 'home')
+      // 竖屏平板在页底时，日常相册可能无法滚到导航栏下方。
+      const end = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 1
+      setActive(!detail && (past('life') || end) ? 'life' : detail || past('projects') ? 'projects' : 'home')
     }
     scroll()
     window.addEventListener('scroll', scroll, { passive: true })
-    return () => window.removeEventListener('scroll', scroll)
+    window.addEventListener('resize', scroll)
+    return () => {
+      window.removeEventListener('scroll', scroll)
+      window.removeEventListener('resize', scroll)
+    }
   }, [detail])
   useEffect(() => {
     if (!menu) return
+    const navigation = document.getElementById('navigation')
+    navigation?.querySelector('a')?.focus({ preventScroll: true })
     function dismiss(e: Event) {
+      if (e.type === 'focusin' && (navigation?.contains(e.target as Node) || e.target === trigger.current)) return
       if (e instanceof KeyboardEvent && e.key !== 'Escape') return
       if (e instanceof KeyboardEvent) trigger.current?.focus()
       setMenu(false)
     }
     document.addEventListener('keydown', dismiss)
     document.addEventListener('click', dismiss)
+    document.addEventListener('focusin', dismiss)
     return () => {
       document.removeEventListener('keydown', dismiss)
       document.removeEventListener('click', dismiss)
+      document.removeEventListener('focusin', dismiss)
     }
   }, [menu])
   function show(name: Preview) {
@@ -55,6 +66,7 @@ function Header({ open, detail }: { open: Open; detail: boolean }) {
         <button onClick={() => show('software')}>软件团队</button>
         <button onClick={() => show('hardware')}>硬件团队</button>
         <a href="#projects" aria-current={active === 'projects' ? 'page' : undefined}>项目与荣誉</a>
+        <a href="#life" aria-current={active === 'life' ? 'location' : undefined}>实验室日常</a>
       </nav>
       <a className="btn header-join" href={detail ? '#sankong-join' : '#join'}>加入我们 <ArrowUpRight size={18} /></a>
       <button ref={trigger} className="hamburger" aria-expanded={menu} aria-controls="navigation" aria-label={menu ? '关闭菜单' : '打开菜单'}
@@ -66,6 +78,7 @@ function Header({ open, detail }: { open: Open; detail: boolean }) {
 function Join({ open, detail }: { open: Open; detail: boolean }) {
   return <>
     <section className="join" id={detail ? 'sankong-join' : 'join'} aria-labelledby="join-title">
+      <img src={lab.evening} alt="" />
       <div className="wrap">
         <div><h2 id="join-title">加入我们</h2><p>{lab.recruitment.intro}</p></div>
         <button className="btn" onClick={() => open('recruit')}>查看招新信息 <ArrowUpRight size={19} /></button>
